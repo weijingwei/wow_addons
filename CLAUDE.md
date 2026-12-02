@@ -4,10 +4,24 @@
 
 ## 项目概述
 
-本目录是《魔兽世界》正式服插件 **wjw_工具箱** 的开发目录，由两个插件合并而成：
+本目录是魔兽世界相关事务的工作目录：以插件 **wjw_工具箱** 开发为主，也存放攻略/资料整理（见 `docs/guides/`）。
+
+客户端是《魔兽世界-无限》（WoW: Forever，标识 `wowf`，60 级封顶、现代引擎），**不是正式服 Retail**，查资料与 API 按 Forever 1.60.x 线核对。
+
+插件由两个旧插件合并而成：
 
 - 任务寻路（原 QuestPath）：选中/追踪任务后，在小地图、屏幕和世界地图上画出从玩家到任务目的地的连线。
 - 自动卖垃圾（原 WuXianAutoSell）：打开商人界面时，自动卖出背包中的灰色（品质 0）物品，支持永不卖出名单。
+
+## 目录约定（docs/）
+
+| 目录 | 用途 | 是否入库 |
+|---|---|---|
+| `docs/guides/` | 长期资料（攻略、天赋推荐等），按主题命名 | 是 |
+| `docs/sessions/` | 会话检查点与恢复提示词 | 否（gitignore） |
+| `docs/tmp/` | 临时产物（下载、截图、脚本），任务完成后清理 | 否（gitignore） |
+
+临时文件禁止写 `/tmp`，一律放 `docs/tmp/`。
 
 ## 仓库与部署
 
@@ -24,7 +38,7 @@
 | 项 | 值 |
 |---|---|
 | 游戏安装目录 | `D:\Program Files (x86)\World of Warcraft` |
-| 客户端 | `_forever_`，版本 `1.60.1.70938`，分支 `cn`（网易国服，**正式服 Retail**） |
+| 客户端 | `_forever_`，版本 `1.60.1.71139`，分支 `cn`（《魔兽世界-无限》wowf，非正式服） |
 | Interface 号 | **16001**（游戏内 `/dump select(4, GetBuildInfo())` 实测） |
 | 插件安装目录 | `_forever_\Interface\AddOns\` |
 | 存档 | `_forever_\WTF\Account\<账号>\SavedVariables\` 下的 `QuestPath.lua`、`WuXianAutoSell.lua` 与 `wjwCraftDB.lua` |
